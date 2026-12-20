@@ -38,7 +38,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Discards changes",
         cwd="/tmp/other",
         user_answer="no",
-        session_id="2026-12-20",
+        session_id="2026-12-19",
         source="run",
     )
 
