@@ -16,7 +16,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Safe",
         cwd="/tmp/project",
         user_answer="auto-allowed",
-        session_id="2026-12-19",
+        session_id="2026-12-20",
         source="run",
     )
     logger.log(
@@ -38,7 +38,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Discards changes",
         cwd="/tmp/other",
         user_answer="no",
-        session_id="2026-12-19",
+        session_id="2026-12-20",
         source="run",
     )
 
