@@ -27,7 +27,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Blocked critical path",
         cwd="/tmp/project",
         user_answer="blocked",
-        session_id="2026-12-19",
+        session_id="2026-12-20",
         source="check",
     )
     logger.log(
@@ -58,8 +58,9 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
 
     sessions = logger.sessions()
     assert len(sessions) == 2
-    assert sessions[0]["session_id"] == "2026-12-19"
-    assert sessions[0]["blocked"] == 1
+    by_id = {session["session_id"]: session for session in sessions}
+    assert by_id["2026-12-19"]["total"] == 2
+    assert by_id["2026-12-20"]["blocked"] == 1
 
     out = tmp_path / "export.jsonl"
     count = logger.export_jsonl(out)
