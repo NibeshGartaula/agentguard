@@ -16,7 +16,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Safe",
         cwd="/tmp/project",
         user_answer="auto-allowed",
-        session_id="2026-12-20",
+        session_id="2026-12-19",
         source="run",
     )
     logger.log(
@@ -27,7 +27,7 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
         reason="Blocked critical path",
         cwd="/tmp/project",
         user_answer="blocked",
-        session_id="2026-12-20",
+        session_id="2026-12-19",
         source="check",
     )
     logger.log(
@@ -53,12 +53,12 @@ def test_log_query_stats_and_export(tmp_path: Path) -> None:
     assert len(searched) == 1
     assert searched[0].rule_id == "git-reset-hard"
 
-    by_session = logger.query(session_id="2026-12-20")
+    by_session = logger.query(session_id="2026-12-19")
     assert len(by_session) == 2
 
     sessions = logger.sessions()
     assert len(sessions) == 2
-    assert sessions[0]["session_id"] == "2026-12-20"
+    assert sessions[0]["session_id"] == "2026-12-19"
     assert sessions[0]["blocked"] == 1
 
     out = tmp_path / "export.jsonl"
